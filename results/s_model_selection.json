@@ -1,0 +1,26 @@
+{
+  "rule baseline": {
+    "f1": 0.2971548998946259,
+    "threshold": 0.43860334144959195,
+    "sensitivity": 0.4752808988764045,
+    "ppv": 0.21614716402657128
+  },
+  "full booster, all features": {
+    "f1": 0.3345356176735798,
+    "threshold": 0.14415918497138488,
+    "sensitivity": 0.41685393258426967,
+    "ppv": 0.27936746987951805
+  },
+  "regularised booster, all features": {
+    "f1": 0.31059730250481693,
+    "threshold": 0.22810520982842852,
+    "sensitivity": 0.45280898876404496,
+    "ppv": 0.23636363636363636
+  },
+  "small booster, rhythm + template features (chosen)": {
+    "f1": 0.396045197740113,
+    "threshold": 0.26637031895015184,
+    "sensitivity": 0.7876404494382022,
+    "ppv": 0.26452830188679244
+  }
+}

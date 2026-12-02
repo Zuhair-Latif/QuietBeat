@@ -1,0 +1,60 @@
+# QuietBeat configuration. Every number used by the pipeline lives here.
+# Change a value, rerun `python -m quietbeat.run`, and results/ is rebuilt.
+
+seed: 42
+extra_seeds: [43, 44]          # extra model seeds, used to report seed variance
+
+data:
+  dir: data/mitdb
+  lead: MLII                   # the lead present in all 44 non-paced records
+  # Standard inter-patient split (de Chazal et al., 2004). Paced records
+  # 102, 104, 107, 217 are excluded, as in the AAMI EC57 convention.
+  train_records: [101, 106, 108, 109, 112, 114, 115, 116, 118, 119, 122,
+                  124, 201, 203, 205, 207, 208, 209, 215, 220, 223, 230]
+  test_records:  [100, 103, 105, 111, 113, 117, 121, 123, 200, 202, 210,
+                  212, 213, 214, 219, 221, 222, 228, 231, 232, 233, 234]
+
+preprocess:
+  bandpass_hz: [0.5, 40.0]
+  baseline_median_ms: [200, 600]
+
+qrs:
+  band_hz: [5.0, 15.0]
+  integration_ms: 150
+  refractory_ms: 200
+  searchback_rr_factor: 1.66
+  match_tolerance_ms: 150      # AAMI EC57 beat-matching window
+
+features:
+  window_ms: [-250, 450]       # beat window around the R peak
+  morph_step_ms: 25            # morphology sampled every 25 ms
+  local_rr_beats: 10
+  avg_rr_seconds: 300
+  template_beats: 30
+
+model:
+  max_iter: 300
+  learning_rate: 0.06
+  max_leaf_nodes: 31
+  l2_regularization: 1.0
+  cv_folds: 5                  # grouped by record, inside the training set only
+  s_stage:                     # separate supraventricular model (see models.py)
+    max_iter: 200
+    learning_rate: 0.05
+    max_leaf_nodes: 15
+    min_samples_leaf: 100
+    l2_regularization: 5.0
+    early_stopping: true       # stops on a 10% slice of the training beats
+
+operating_point:
+  # Thresholds are picked on out-of-fold training predictions only.
+  # V: highest threshold that still keeps VEB sensitivity >= target.
+  # S: the threshold with the best F1 (a sensitivity target is not reachable
+  #    out of fold, see RESULTS.md).
+  veb_target_sensitivity: 0.90
+
+alerts:
+  merge_seconds: 10            # flagged beats closer than this form one alert
+
+evaluation:
+  bootstrap_resamples: 1000    # resampling whole test records for 95% CIs

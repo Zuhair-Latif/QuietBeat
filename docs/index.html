@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuietBeat: fewer, better ECG arrhythmia alerts</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<style>
+  :root {
+    --ink: #1f2328; --quiet: #5f6368; --line: #e3e6ea; --bg: #f7f8fa; --card: #ffffff;
+    --blue: #1a73e8; --purple: #8e44ad; --orange: #e8710a; --red: #d93025; --green: #188038;
+    --paper: #fff7f7; --grid-minor: #f7dede; --grid-major: #efbcbc;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+  header { background: var(--card); border-bottom: 1px solid var(--line); }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+  .brand { display: flex; align-items: center; gap: 12px; padding: 16px 0 4px; }
+  .brand img { width: 40px; height: 40px; }
+  h1 { font-size: 22px; margin: 0; }
+  .tag { color: var(--quiet); margin: 0 0 14px; max-width: 820px; }
+  h2 { font-size: 17px; margin: 0 0 6px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin: 16px 0; }
+  .note { color: var(--quiet); font-size: 13px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-top: 10px; }
+  .kpi { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+  .kpi .v { font-size: 24px; font-weight: 650; }
+  .kpi .l { color: var(--quiet); font-size: 12.5px; }
+  .kpi.v-kpi .v { color: var(--blue); } .kpi.s-kpi .v { color: var(--purple); } .kpi.fa .v { color: var(--orange); }
+  .row { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
+  .slider { flex: 1 1 320px; }
+  .slider label { display: flex; justify-content: space-between; font-weight: 600; font-size: 14px; }
+  input[type=range] { width: 100%; }
+  button, select { font: inherit; font-size: 14px; padding: 6px 12px; border: 1px solid var(--line); background: #fff; border-radius: 6px; cursor: pointer; }
+  button:hover { border-color: var(--blue); }
+  button.primary { background: var(--blue); color: #fff; border-color: var(--blue); }
+  #ecg { width: 100%; height: 300px; display: block; border-radius: 6px; border: 1px solid var(--line); }
+  #map { width: 100%; height: 34px; display: block; cursor: pointer; margin-top: 8px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--quiet); margin-top: 8px; }
+  .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+  #trade { width: 100%; max-width: 560px; height: 260px; }
+  .grid2 { display: grid; grid-template-columns: 1.1fr 1fr; gap: 18px; }
+  @media (max-width: 860px) { .grid2 { grid-template-columns: 1fr; } }
+  table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+  th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--line); }
+  th { color: var(--quiet); font-weight: 600; }
+  .recstats { font-size: 13.5px; color: var(--quiet); margin-top: 6px; }
+  ul.lim { margin: 6px 0 0 18px; padding: 0; } ul.lim li { margin: 3px 0; }
+  footer { color: var(--quiet); font-size: 12.5px; padding: 10px 0 40px; }
+  a { color: var(--blue); }
+  #loading { padding: 30px; text-align: center; color: var(--quiet); }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><img src="logo.svg" alt="QuietBeat logo"><h1>QuietBeat</h1></div>
+  <p class="tag">Heart monitors raise so many false arrhythmia alarms that staff learn to ignore them. QuietBeat flags
+  ectopic heartbeats from a single ECG lead and is measured the way a ward feels it: how many real events it
+  catches, and how many <b>false alerts per hour</b> it costs. Everything below is on <b>22 patients the model never saw</b>.</p>
+</div></header>
+
+<main class="wrap">
+  <div id="loading">Loading held-out ECG data...</div>
+  <div id="app" hidden>
+
+  <section class="card">
+    <h2>1. Watch it on a real ECG</h2>
+    <div class="row">
+      <select id="recSel" aria-label="Choose a held-out patient record"></select>
+      <button id="prevBtn" aria-label="Previous 10 seconds">&larr; 10 s</button>
+      <button id="nextBtn" aria-label="Next 10 seconds">10 s &rarr;</button>
+      <button class="primary" id="jumpV">Next ventricular beat</button>
+      <button id="jumpS">Next supraventricular beat</button>
+      <button id="jumpFA">Next wrong flag</button>
+      <button id="jumpMiss">Next miss</button>
+    </div>
+    <div class="note" id="winLabel" style="margin:10px 0 4px"></div>
+    <canvas id="ecg" aria-label="ECG strip with model decisions"></canvas>
+    <canvas id="map" aria-label="Whole-record overview, click to jump"></canvas>
+    <div class="legend">
+      <span><span class="sw" style="background:var(--blue)"></span>V beat caught</span>
+      <span><span class="sw" style="background:var(--purple)"></span>S beat caught</span>
+      <span><span class="sw" style="background:var(--orange)"></span>Wrongly flagged beat</span>
+      <span><span class="sw" style="background:var(--red)"></span>Missed ectopic beat</span>
+      <span><span class="sw" style="background:#c4c7cc"></span>Normal, no alert</span>
+      <span>Top letter = cardiologist label, bottom = QuietBeat ("?" = beat the detector missed)</span>
+    </div>
+    <div class="recstats" id="recStats"></div>
+  </section>
+
+  <section class="card">
+    <h2>2. Choose how sensitive the alerts are</h2>
+    <p class="note">Lower the threshold and QuietBeat catches more, at the cost of more false alerts. The marked defaults were chosen on
+      the training patients only, before the test patients were scored. Numbers update across all 22 held-out patients.</p>
+    <div class="row">
+      <div class="slider"><label><span>Ventricular threshold</span><span id="tvVal"></span></label>
+        <input type="range" id="tv" min="0.01" max="0.99" step="0.01" aria-label="Ventricular threshold"></div>
+      <div class="slider"><label><span>Supraventricular threshold</span><span id="tsVal"></span></label>
+        <input type="range" id="ts" min="0.001" max="0.99" step="0.001" aria-label="Supraventricular threshold"></div>
+      <button id="resetBtn">Reset to trained defaults</button>
+    </div>
+    <div class="kpis">
+      <div class="kpi v-kpi"><div class="v" id="kVse">-</div><div class="l">ventricular ectopic beats caught</div></div>
+      <div class="kpi v-kpi"><div class="v" id="kVppv">-</div><div class="l">of V alerts are real (precision)</div></div>
+      <div class="kpi fa"><div class="v" id="kVfa">-</div><div class="l">false V alerts per monitored hour</div></div>
+      <div class="kpi s-kpi"><div class="v" id="kSse">-</div><div class="l">supraventricular beats caught</div></div>
+      <div class="kpi s-kpi"><div class="v" id="kSppv">-</div><div class="l">of S alerts are real (precision)</div></div>
+      <div class="kpi fa"><div class="v" id="kSfa">-</div><div class="l">false S alerts per monitored hour</div></div>
+    </div>
+  </section>
+
+  <section class="grid2">
+    <div class="card">
+      <h2>3. Catch rate vs false-alert burden</h2>
+      <p class="note">Held-out patients. Each line sweeps the ventricular threshold; the dot is where your slider is.</p>
+      <canvas id="trade" aria-label="Trade-off chart"></canvas>
+    </div>
+    <div class="card">
+      <h2>4. Compared with simpler methods</h2>
+      <p class="note">At each model's own trained default, held-out patients. 95% intervals resample whole patients.</p>
+      <table id="cmpTable"></table>
+      <p class="note" id="qrsNote"></p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Where it fails, and who could be harmed</h2>
+    <ul class="lim">
+      <li><b>Supraventricular beats are the weak spot.</b> Early beats that look normal are hard to separate from sinus rhythm changes, so most S alerts are false, and the S catch rate swings between about 66% and 91% depending on the random seed. Do not rely on it for atrial ectopy.</li>
+      <li><b>A miss can hide a dangerous rhythm; a false alert adds to alarm fatigue.</b> This is a research prototype to help a human prioritise, never to silence a monitor or decide care.</li>
+      <li><b>Old, small dataset.</b> MIT-BIH: 47 adults recorded 1975 to 1979, Holter tapes, mostly older patients. Results may not hold for children, paced patients (excluded), other devices or noisy wearables.</li>
+      <li><b>One lead, offline.</b> Uses the MLII lead and needs about one heartbeat of look-ahead. Fusion (F) and unclassifiable (Q) beats are excluded from scoring.</li>
+    </ul>
+  </section>
+
+  <footer>Data: MIT-BIH Arrhythmia Database (Moody &amp; Mark, PhysioNet, ODC-By 1.0). Research demo, not a medical device.
+    Source code, full method and how to reproduce every number: see the GitHub repository README.</footer>
+  </div>
+</main>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const COL = { V: "#1a73e8", S: "#8e44ad", FA: "#e8710a", MISS: "#d93025", N: "#c4c7cc" };
+let S = null;                 // summary.json
+let recs = [];                // decoded records
+let cur = null;               // current record index
+let sigCache = {};            // record name -> Int16Array
+let view = 0;                 // window start, seconds
+const WIN = 10;
+
+function b64(s, Type) {
+  const bin = atob(s), u8 = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+  return new Type(u8.buffer);
+}
+function pct(x) { return isFinite(x) ? (100 * x).toFixed(1) + "%" : "n/a"; }
+
+// same rule as quietbeat/models.py: decide()
+function decide(r, tv, ts) {
+  const out = new Uint8Array(r.n);
+  for (let i = 0; i < r.n; i++) {
+    let p = 0;
+    if (r.ps[i] / 65535 >= ts) p = 1;
+    if (r.pv[i] / 65535 >= tv) p = 2;
+    out[i] = p;
+  }
+  return out;
+}
+
+// same scoring as quietbeat/evaluate.py: record_counts()
+function counts(r, pred, cls) {
+  const k = cls === "S" ? 1 : 2, gap = S.merge_seconds;
+  let tp = 0, fn = 0, fp = 0, alerts = 0, fa = 0, lastT = -1e9, clusterTrue = false, open = false;
+  for (let i = 0; i < r.n; i++) {
+    const lab = r.lab[i];
+    if (lab === "F" || lab === "Q") continue;
+    const flagged = pred[i] === k;
+    if (lab === cls) { if (flagged) tp++; else fn++; }
+    else if (flagged) fp++;
+    if (flagged) {
+      const t = r.det[i] / r.fs;
+      if (!open || t - lastT > gap) { if (open && !clusterTrue) fa++; alerts++; clusterTrue = false; open = true; }
+      if (lab === cls) clusterTrue = true;
+      lastT = t;
+    }
+  }
+  if (open && !clusterTrue) fa++;
+  for (let i = 0; i < r.missed_lab.length; i++) if (r.missed_lab[i] === cls) fn++;
+  return { tp, fn, fp, alerts, fa, hours: r.hours };
+}
+function pooled(list) {
+  const s = list.reduce((a, c) => ({ tp: a.tp + c.tp, fn: a.fn + c.fn, fp: a.fp + c.fp, fa: a.fa + c.fa, hours: a.hours + c.hours }),
+    { tp: 0, fn: 0, fp: 0, fa: 0, hours: 0 });
+  return { se: s.tp / (s.tp + s.fn), ppv: s.tp / (s.tp + s.fp), faph: s.fa / s.hours };
+}
+
+function thresholds() { return { tv: +$("tv").value, ts: +$("ts").value }; }
+
+function updateMetrics() {
+  const { tv, ts } = thresholds();
+  $("tvVal").textContent = tv.toFixed(2) + (Math.abs(tv - S.thresholds.V) < 1e-9 ? " (trained default)" : "");
+  $("tsVal").textContent = ts.toFixed(3) + (Math.abs(ts - S.thresholds.S) < 1e-9 ? " (trained default)" : "");
+  const cv = [], cs = [];
+  for (const r of recs) { r.pred = decide(r, tv, ts); cv.push(counts(r, r.pred, "V")); cs.push(counts(r, r.pred, "S")); }
+  const v = pooled(cv), s = pooled(cs);
+  $("kVse").textContent = pct(v.se); $("kVppv").textContent = pct(v.ppv); $("kVfa").textContent = v.faph.toFixed(1);
+  $("kSse").textContent = pct(s.se); $("kSppv").textContent = pct(s.ppv); $("kSfa").textContent = s.faph.toFixed(1);
+  drawTrade(v);
+  drawRecord();
+}
+
+// beat status for colouring
+function status(lab, p) {
+  if (lab === "V") return p === 2 ? "V" : "MISS";
+  if (lab === "S") return p === 1 ? "S" : "MISS";
+  if (p > 0 && lab !== "F" && lab !== "Q") return "FA";
+  return "N";
+}
+
+function sizeCanvas(c) {
+  const dpr = window.devicePixelRatio || 1, w = c.clientWidth, h = c.clientHeight;
+  if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
+  const ctx = c.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); return [ctx, w, h];
+}
+
+async function loadSig(name) {
+  if (!sigCache[name]) {
+    const j = await (await fetch(`data/rec_${name}.json`)).json();
+    sigCache[name] = { sig: b64(j.sig, Int16Array), fs: j.fs, scale: j.scale };
+  }
+  return sigCache[name];
+}
+
+async function selectRecord(i, startAt) {
+  cur = i; const r = recs[i];
+  await loadSig(r.name);
+  view = startAt != null ? startAt : 0;
+  const cv = counts(r, r.pred, "V"), cs = counts(r, r.pred, "S");
+  drawRecord();
+}
+
+function drawRecord() {
+  if (cur == null || !sigCache[recs[cur].name]) return;
+  const r = recs[cur], { sig, fs, scale } = sigCache[r.name];
+  const dur = sig.length / fs;
+  view = Math.max(0, Math.min(view, dur - WIN));
+  const [ctx, w, h] = sizeCanvas($("ecg"));
+  const padT = 34, padB = 34, ph = h - padT - padB;
+  ctx.fillStyle = getComputedStyle(document.body).getPropertyValue("--paper"); ctx.fillRect(0, 0, w, h);
+  const pxPerSec = w / WIN;
+  const i0 = Math.floor(view * fs), i1 = Math.min(sig.length, Math.ceil((view + WIN) * fs));
+  let lo = Infinity, hi = -Infinity;
+  for (let i = i0; i < i1; i++) { const v = sig[i] / scale; if (v < lo) lo = v; if (v > hi) hi = v; }
+  lo = Math.min(lo, -0.5) - 0.2; hi = Math.max(hi, 1.0) + 0.2;
+  const yOf = v => padT + (hi - v) / (hi - lo) * ph;
+  // ECG paper grid: 0.2 s and 0.5 mV major, 0.04 s minor
+  ctx.lineWidth = 1;
+  for (let t = Math.ceil(view / 0.04) * 0.04; t < view + WIN; t += 0.04) {
+    const major = Math.abs(t / 0.2 - Math.round(t / 0.2)) < 1e-6;
+    ctx.strokeStyle = major ? "#efbcbc" : "#f7dede";
+    const x = (t - view) * pxPerSec; ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, padT + ph); ctx.stroke();
+  }
+  for (let v = Math.ceil(lo / 0.1) * 0.1; v < hi; v += 0.1) {
+    const major = Math.abs(v / 0.5 - Math.round(v / 0.5)) < 1e-6;
+    ctx.strokeStyle = major ? "#efbcbc" : "#f7dede";
+    const y = yOf(v); ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+  }
+  // trace
+  ctx.strokeStyle = "#1f2328"; ctx.lineWidth = 1.3; ctx.beginPath();
+  for (let i = i0; i < i1; i++) {
+    const x = (i / fs - view) * pxPerSec, y = yOf(sig[i] / scale);
+    i === i0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+  // beats
+  ctx.font = "600 12px system-ui"; ctx.textAlign = "center";
+  const mark = (t, lab, p, missed) => {
+    if (t < view || t > view + WIN) return;
+    const x = (t - view) * pxPerSec;
+    const st = missed ? (lab === "V" || lab === "S" ? "MISS" : null) : status(lab, p);
+    if (!st) return;
+    if (st !== "N") {
+      ctx.fillStyle = COL[st]; ctx.globalAlpha = 0.14; ctx.fillRect(x - 18, padT, 36, ph); ctx.globalAlpha = 1;
+      ctx.strokeStyle = COL[st]; ctx.lineWidth = 2; ctx.strokeRect(x - 18, padT, 36, ph);
+    }
+    ctx.fillStyle = st === "N" ? "#80868b" : COL[st];
+    ctx.fillText(lab === "X" ? "-" : lab, x, 20);
+    ctx.fillText(missed ? "?" : ["N", "S", "V"][p], x, h - 12);
+  };
+  for (let i = 0; i < r.n; i++) mark(r.det[i] / r.fs, r.lab[i], r.pred[i], false);
+  for (let i = 0; i < r.missed.length; i++) mark(r.missed[i] / r.fs, r.missed_lab[i], 0, true);
+  $("winLabel").textContent = `Record ${r.name}, ${fmtT(view)} to ${fmtT(view + WIN)} of ${fmtT(dur)}. ECG paper: 1 large square = 0.2 s and 0.5 mV.`;
+  drawMap(r, dur);
+  // per-record stats
+  const cv = counts(r, r.pred, "V"), cs = counts(r, r.pred, "S");
+  const sev = cv.tp + cv.fn ? `${cv.tp} of ${cv.tp + cv.fn} V beats caught` : "no V beats in this record";
+  const ses = cs.tp + cs.fn ? `${cs.tp} of ${cs.tp + cs.fn} S beats caught` : "no S beats in this record";
+  $("recStats").textContent = `This patient (${(r.hours * 60).toFixed(0)} min): ${sev}, ${cv.fp} beats wrongly flagged V, ${cv.fa} false V alerts; ` +
+    `${ses}, ${cs.fp} wrongly flagged S, ${cs.fa} false S alerts. An alert groups flags less than ${S.merge_seconds} s apart; it is false when the group holds no real event.`;
+}
+function fmtT(s) { const m = Math.floor(s / 60), x = (s - 60 * m).toFixed(0).padStart(2, "0"); return `${m}:${x}`; }
+
+function drawMap(r, dur) {
+  const [ctx, w, h] = sizeCanvas($("map"));
+  ctx.fillStyle = "#eef0f2"; ctx.fillRect(0, 0, w, h);
+  const xOf = t => t / dur * w;
+  const draw = (t, st) => { ctx.fillStyle = COL[st]; ctx.fillRect(xOf(t) - 1, st === "FA" || st === "MISS" ? h / 2 : 4, 2, h / 2 - 4); };
+  for (let i = 0; i < r.n; i++) { const st = status(r.lab[i], r.pred[i]); if (st !== "N") draw(r.det[i] / r.fs, st); }
+  for (let i = 0; i < r.missed.length; i++) if ("VS".includes(r.missed_lab[i])) draw(r.missed[i] / r.fs, "MISS");
+  ctx.strokeStyle = "#1f2328"; ctx.lineWidth = 2; ctx.strokeRect(xOf(view), 1, Math.max(3, xOf(WIN)), h - 2);
+}
+
+function jump(kind) {
+  const r = recs[cur], from = view + WIN * 0.55;
+  let best = Infinity;
+  for (let i = 0; i < r.n; i++) {
+    const t = r.det[i] / r.fs; if (t <= from || t >= best) continue;
+    const st = status(r.lab[i], r.pred[i]);
+    if ((kind === "V" && r.lab[i] === "V") || (kind === "S" && r.lab[i] === "S") || (kind === st && (kind === "FA" || kind === "MISS"))) best = t;
+  }
+  if (kind === "MISS") for (let i = 0; i < r.missed.length; i++) {
+    const t = r.missed[i] / r.fs; if (t > from && t < best && "VS".includes(r.missed_lab[i])) best = t;
+  }
+  if (best === Infinity) { flash(`No more ${({ V: "ventricular beats", S: "supraventricular beats", FA: "wrong flags", MISS: "misses" })[kind]} after this point in record ${r.name}.`); return; }
+  view = best - WIN / 2; drawRecord();
+}
+function flash(msg) { $("recStats").textContent = msg; }
+
+function drawTrade(v) {
+  const [ctx, w, h] = sizeCanvas($("trade"));
+  ctx.clearRect(0, 0, w, h);
+  const L = 46, R = 12, T = 10, B = 36, xMax = 30, yMin = 50;
+  const X = fa => L + Math.min(fa, xMax) / xMax * (w - L - R), Y = se => T + (100 - se * 100) / (100 - yMin) * (h - T - B);
+  ctx.strokeStyle = "#e3e6ea"; ctx.fillStyle = "#5f6368"; ctx.font = "11.5px system-ui"; ctx.lineWidth = 1;
+  for (let x = 0; x <= xMax; x += 5) { ctx.beginPath(); ctx.moveTo(X(x), T); ctx.lineTo(X(x), h - B); ctx.stroke(); ctx.textAlign = "center"; ctx.fillText(x, X(x), h - B + 15); }
+  for (let y = yMin; y <= 100; y += 10) { ctx.beginPath(); ctx.moveTo(L, Y(y / 100)); ctx.lineTo(w - R, Y(y / 100)); ctx.stroke(); ctx.textAlign = "right"; ctx.fillText(y + "%", L - 6, Y(y / 100) + 4); }
+  ctx.textAlign = "center"; ctx.fillText("false ventricular alerts per hour", (L + w - R) / 2, h - 4);
+  const names = { rule: ["Rule baseline", "#9aa0a6"], logreg: ["Logistic regression", "#e8a33d"], gbm: ["QuietBeat", "#1a73e8"] };
+  let ly = h - B - 56;
+  for (const k of ["rule", "logreg", "gbm"]) {
+    const rows = S.curves[k].filter(r => isFinite(r[1]));
+    ctx.save(); ctx.beginPath(); ctx.rect(L, T, w - L - R, h - T - B); ctx.clip();
+    ctx.strokeStyle = names[k][1]; ctx.lineWidth = 2; ctx.beginPath();
+    rows.forEach((r, i) => i ? ctx.lineTo(X(r[3]), Y(r[1])) : ctx.moveTo(X(r[3]), Y(r[1]))); ctx.stroke(); ctx.restore();
+    ctx.fillStyle = names[k][1]; ctx.textAlign = "left"; ctx.fillRect(w - R - 150, ly - 7, 12, 3); ctx.fillText(names[k][0], w - R - 134, ly - 2); ly += 17;
+  }
+  ctx.fillStyle = "#1a73e8"; ctx.strokeStyle = "#1f2328"; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.arc(X(v.faph), Y(v.se), 6, 0, 7); ctx.fill(); ctx.stroke();
+}
+
+function buildTable() {
+  const n = { rule: "Rule baseline", logreg: "Logistic regression", gbm: "<b>QuietBeat</b>" };
+  let h = "<tr><th>Model</th><th>V caught</th><th>V precision</th><th>False V alerts/h</th><th>S caught</th><th>S precision</th></tr>";
+  for (const k of ["rule", "logreg", "gbm"]) {
+    const m = S.metrics[k];
+    h += `<tr><td>${n[k]}</td><td>${pct(m.V.sensitivity)}<br><span class="note">${pct(m.V.ci95.sensitivity[0])} to ${pct(m.V.ci95.sensitivity[1])}</span></td>
+      <td>${pct(m.V.ppv)}</td><td>${m.V.false_alerts_per_hour.toFixed(1)}</td><td>${pct(m.S.sensitivity)}</td><td>${pct(m.S.ppv)}</td></tr>`;
+  }
+  $("cmpTable").innerHTML = h;
+  $("qrsNote").textContent = `Beat detector (written from scratch, Pan-Tompkins style) on the same patients: ${pct(S.qrs.sensitivity)} of beats found, ${pct(S.qrs.ppv)} of detections real. ${S.test_hours.toFixed(1)} monitored hours in total.`;
+}
+
+async function init() {
+  S = await (await fetch("data/summary.json")).json();
+  recs = S.records.map(r => {
+    const det = b64(r.det, Int32Array);
+    return { ...r, det, n: det.length, pv: b64(r.pv, Uint16Array), ps: b64(r.ps, Uint16Array), missed: b64(r.missed, Int32Array) };
+  });
+  const sel = $("recSel");
+  recs.forEach((r, i) => { const nv = (r.lab.match(/V/g) || []).length, ns = (r.lab.match(/S/g) || []).length;
+    sel.add(new Option(`Patient record ${r.name}  (${nv} V, ${ns} S beats)`, i)); });
+  $("tv").value = S.thresholds.V; $("ts").value = S.thresholds.S;
+  buildTable();
+  $("loading").hidden = true; $("app").hidden = false;
+  updateMetrics();
+  // open on a record with plenty of ventricular ectopy, at its first V beat
+  let start = recs.findIndex(r => r.name === "233"); if (start < 0) start = 0;
+  sel.value = start;
+  await selectRecord(start, 0);
+  jump("V");
+  sel.onchange = () => selectRecord(+sel.value, 0);
+  $("prevBtn").onclick = () => { view -= WIN; drawRecord(); };
+  $("nextBtn").onclick = () => { view += WIN; drawRecord(); };
+  $("jumpV").onclick = () => jump("V"); $("jumpS").onclick = () => jump("S");
+  $("jumpFA").onclick = () => jump("FA"); $("jumpMiss").onclick = () => jump("MISS");
+  $("tv").oninput = $("ts").oninput = updateMetrics;
+  $("resetBtn").onclick = () => { $("tv").value = S.thresholds.V; $("ts").value = S.thresholds.S; updateMetrics(); };
+  $("map").onclick = e => { const r = recs[cur], dur = sigCache[r.name].sig.length / sigCache[r.name].fs;
+    view = e.offsetX / $("map").clientWidth * dur - WIN / 2; drawRecord(); };
+  window.addEventListener("resize", () => { drawRecord(); updateMetrics(); });
+}
+init().catch(e => { $("loading").textContent = "Could not load data: " + e; });
+</script>
+</body>
+</html>

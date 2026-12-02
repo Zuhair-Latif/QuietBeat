@@ -1,0 +1,3689 @@
+{
+  "config": {
+    "seed": 42,
+    "extra_seeds": [
+      43,
+      44
+    ],
+    "data": {
+      "dir": "data/mitdb",
+      "lead": "MLII",
+      "train_records": [
+        101,
+        106,
+        108,
+        109,
+        112,
+        114,
+        115,
+        116,
+        118,
+        119,
+        122,
+        124,
+        201,
+        203,
+        205,
+        207,
+        208,
+        209,
+        215,
+        220,
+        223,
+        230
+      ],
+      "test_records": [
+        100,
+        103,
+        105,
+        111,
+        113,
+        117,
+        121,
+        123,
+        200,
+        202,
+        210,
+        212,
+        213,
+        214,
+        219,
+        221,
+        222,
+        228,
+        231,
+        232,
+        233,
+        234
+      ]
+    },
+    "preprocess": {
+      "bandpass_hz": [
+        0.5,
+        40.0
+      ],
+      "baseline_median_ms": [
+        200,
+        600
+      ]
+    },
+    "qrs": {
+      "band_hz": [
+        5.0,
+        15.0
+      ],
+      "integration_ms": 150,
+      "refractory_ms": 200,
+      "searchback_rr_factor": 1.66,
+      "match_tolerance_ms": 150
+    },
+    "features": {
+      "window_ms": [
+        -250,
+        450
+      ],
+      "morph_step_ms": 25,
+      "local_rr_beats": 10,
+      "avg_rr_seconds": 300,
+      "template_beats": 30
+    },
+    "model": {
+      "max_iter": 300,
+      "learning_rate": 0.06,
+      "max_leaf_nodes": 31,
+      "l2_regularization": 1.0,
+      "cv_folds": 5,
+      "s_stage": {
+        "max_iter": 200,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 15,
+        "min_samples_leaf": 100,
+        "l2_regularization": 5.0,
+        "early_stopping": true
+      }
+    },
+    "operating_point": {
+      "veb_target_sensitivity": 0.9
+    },
+    "alerts": {
+      "merge_seconds": 10
+    },
+    "evaluation": {
+      "bootstrap_resamples": 1000
+    }
+  },
+  "models": {
+    "rule": {
+      "thresholds": {
+        "V": 0.01,
+        "S": 0.42
+      },
+      "V": {
+        "sensitivity": 0.9341819310773052,
+        "ppv": 0.7167698904240114,
+        "f1": 0.8111605337646582,
+        "false_beats_per_hour": 107.75832167832168,
+        "missed_beats_per_hour": 19.213426573426574,
+        "alerts_per_hour": 39.42377622377622,
+        "false_alerts_per_hour": 10.966153846153846,
+        "episode_sensitivity": 0.9472140762463344,
+        "n_tp": 3009,
+        "n_fn": 212,
+        "n_fp": 1189,
+        "n_alerts": 435,
+        "n_false_alerts": 121,
+        "n_episodes": 341,
+        "n_episodes_caught": 323,
+        "n_hours": 11.033950617283951,
+        "ci95": {
+          "sensitivity": [
+            0.8736745286647111,
+            0.9680662578455391
+          ],
+          "ppv": [
+            0.44910917935446704,
+            0.8768693675899332
+          ],
+          "false_alerts_per_hour": [
+            3.8064335664335665,
+            21.207272727272727
+          ]
+        }
+      },
+      "S": {
+        "sensitivity": 0.7985846488840501,
+        "ppv": 0.4780058651026393,
+        "f1": 0.5980432123929883,
+        "false_beats_per_hour": 145.18825174825173,
+        "missed_beats_per_hour": 33.53286713286713,
+        "alerts_per_hour": 39.06125874125874,
+        "false_alerts_per_hour": 27.188811188811187,
+        "episode_sensitivity": 0.8220858895705522,
+        "n_tp": 1467,
+        "n_fn": 370,
+        "n_fp": 1602,
+        "n_alerts": 431,
+        "n_false_alerts": 300,
+        "n_episodes": 163,
+        "n_episodes_caught": 134,
+        "n_hours": 11.033950617283951,
+        "ci95": {
+          "sensitivity": [
+            0.5325719138020943,
+            0.8640813462506911
+          ],
+          "ppv": [
+            0.08140304440348274,
+            0.7758579806853266
+          ],
+          "false_alerts_per_hour": [
+            12.416223776223775,
+            44.59871328671328
+          ]
+        }
+      },
+      "per_record": {
+        "V": [
+          {
+            "tp": 1,
+            "fn": 0,
+            "fp": 0,
+            "alerts": 1,
+            "false_alerts": 0,
+            "episodes": 1,
+            "episodes_caught": 1,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "alerts": 0,
+            "false_alerts": 0,
+            "episodes": 0,
+            "episodes_caught": 0,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 34,
+            "fn": 7,
+            "fp": 191,
+            "alerts": 40,
+            "false_alerts": 12,
+            "episodes": 36,
+            "episodes_caught": 30,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 1,
+            "fn": 0,
+            "fp": 237,
+            "alerts": 47,
+            "false_alerts": 46,
+            "episodes": 1,
+            "episodes_caught": 1,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "alerts": 0,
+            "false_alerts": 0,
+            "episodes": 0,
+            "episodes_caught": 0,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 0,
+            "fn": 0,
+            "fp": 269,
+            "alerts": 11,
+            "false_alerts": 11,
+            "episodes": 0,
+            "episodes_caught": 0,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 1,
+            "fn": 0,
+            "fp": 8,
+            "alerts": 6,
+            "false_alerts": 5,
+            "episodes": 1,
+            "episodes_caught": 1,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 0,
+            "fn": 3,
+            "fp": 0,
+            "alerts": 0,
+            "false_alerts": 0,
+            "episodes": 3,
+            "episodes_caught": 0,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 765,
+            "fn": 61,
+            "fp": 133,
+            "alerts": 20,
+            "false_alerts": 1,
+            "episodes": 21,
+            "episodes_caught": 21,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 17,
+            "fn": 2,
+            "fp": 13,
+            "alerts": 17,
+            "false_alerts": 3,
+            "episodes": 16,
+            "episodes_caught": 15,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 169,
+            "fn": 26,
+            "fp": 11,
+            "alerts": 65,
+            "false_alerts": 0,
+            "episodes": 65,
+            "episodes_caught": 64,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 0,
+            "fn": 0,
+            "fp": 19,
+            "alerts": 6,
+            "false_alerts": 6,
+            "episodes": 0,
+            "episodes_caught": 0,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 217,
+            "fn": 3,
+            "fp": 3,
+            "alerts": 25,
+            "false_alerts": 1,
+            "episodes": 24,
+            "episodes_caught": 24,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 234,
+            "fn": 22,
+            "fp": 0,
+            "alerts": 58,
+            "false_alerts": 0,
+            "episodes": 53,
+            "episodes_caught": 53,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 54,
+            "fn": 10,
+            "fp": 1,
+            "alerts": 33,
+            "false_alerts": 0,
+            "episodes": 38,
+            "episodes_caught": 33,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 391,
+            "fn": 5,
+            "fp": 0,
+            "alerts": 25,
+            "false_alerts": 0,
+            "episodes": 25,
+            "episodes_caught": 24,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 0,
+            "fn": 0,
+            "fp": 82,
+            "alerts": 27,
+            "false_alerts": 27,
+            "episodes": 0,
+            "episodes_caught": 0,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 302,
+            "fn": 60,
+            "fp": 171,
+            "alerts": 38,
+            "false_alerts": 1,
+            "episodes": 48,
+            "episodes_caught": 48,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 2,
+            "fn": 0,
+            "fp": 38,
+            "alerts": 4,
+            "false_alerts": 3,
+            "episodes": 1,
+            "episodes_caught": 1,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 0,
+            "fn": 0,
+            "fp": 11,
+            "alerts": 5,
+            "false_alerts": 5,
+            "episodes": 0,
+            "episodes_caught": 0,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 819,
+            "fn": 12,
+            "fp": 2,
+            "alerts": 5,
+            "false_alerts": 0,
+            "episodes": 5,
+            "episodes_caught": 5,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 2,
+            "fn": 1,
+            "fp": 0,
+            "alerts": 2,
+            "false_alerts": 0,
+            "episodes": 3,
+            "episodes_caught": 2,
+            "hours": 0.5015432098765432
+          }
+        ],
+        "S": [
+          {
+            "tp": 32,
+            "fn": 1,
+            "fp": 0,
+            "alerts": 24,
+            "false_alerts": 0,
+            "episodes": 25,
+            "episodes_caught": 24,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 1,
+            "fn": 1,
+            "fp": 10,
+            "alerts": 2,
+            "false_alerts": 1,
+            "episodes": 2,
+            "episodes_caught": 1,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 0,
+            "fn": 0,
+            "fp": 18,
+            "alerts": 14,
+            "false_alerts": 14,
+            "episodes": 0,
+            "episodes_caught": 0,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 0,
+            "fn": 0,
+            "fp": 1,
+            "alerts": 1,
+            "false_alerts": 1,
+            "episodes": 0,
+            "episodes_caught": 0,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 6,
+            "fn": 0,
+            "fp": 41,
+            "alerts": 28,
+            "false_alerts": 22,
+            "episodes": 6,
+            "episodes_caught": 6,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 1,
+            "fn": 0,
+            "fp": 0,
+            "alerts": 1,
+            "false_alerts": 0,
+            "episodes": 1,
+            "episodes_caught": 1,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 1,
+            "fn": 0,
+            "fp": 0,
+            "alerts": 1,
+            "false_alerts": 0,
+            "episodes": 1,
+            "episodes_caught": 1,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 0,
+            "fn": 0,
+            "fp": 28,
+            "alerts": 18,
+            "false_alerts": 18,
+            "episodes": 0,
+            "episodes_caught": 0,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 18,
+            "fn": 12,
+            "fp": 30,
+            "alerts": 38,
+            "false_alerts": 20,
+            "episodes": 28,
+            "episodes_caught": 18,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 39,
+            "fn": 16,
+            "fp": 212,
+            "alerts": 14,
+            "false_alerts": 6,
+            "episodes": 9,
+            "episodes_caught": 7,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 11,
+            "fn": 11,
+            "fp": 171,
+            "alerts": 71,
+            "false_alerts": 61,
+            "episodes": 18,
+            "episodes_caught": 10,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "alerts": 0,
+            "false_alerts": 0,
+            "episodes": 0,
+            "episodes_caught": 0,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 19,
+            "fn": 9,
+            "fp": 2,
+            "alerts": 18,
+            "false_alerts": 2,
+            "episodes": 22,
+            "episodes_caught": 16,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 0,
+            "fn": 0,
+            "fp": 24,
+            "alerts": 16,
+            "false_alerts": 16,
+            "episodes": 0,
+            "episodes_caught": 0,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 5,
+            "fn": 2,
+            "fp": 399,
+            "alerts": 47,
+            "false_alerts": 44,
+            "episodes": 3,
+            "episodes_caught": 3,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 0,
+            "fn": 0,
+            "fp": 199,
+            "alerts": 67,
+            "false_alerts": 67,
+            "episodes": 0,
+            "episodes_caught": 0,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 191,
+            "fn": 18,
+            "fp": 341,
+            "alerts": 24,
+            "false_alerts": 3,
+            "episodes": 33,
+            "episodes_caught": 33,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 2,
+            "fn": 1,
+            "fp": 104,
+            "alerts": 20,
+            "false_alerts": 18,
+            "episodes": 3,
+            "episodes_caught": 2,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 1,
+            "fn": 0,
+            "fp": 15,
+            "alerts": 6,
+            "false_alerts": 5,
+            "episodes": 1,
+            "episodes_caught": 1,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 1127,
+            "fn": 255,
+            "fp": 2,
+            "alerts": 12,
+            "false_alerts": 0,
+            "episodes": 5,
+            "episodes_caught": 5,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 7,
+            "fn": 0,
+            "fp": 5,
+            "alerts": 7,
+            "false_alerts": 2,
+            "episodes": 5,
+            "episodes_caught": 5,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 6,
+            "fn": 44,
+            "fp": 0,
+            "alerts": 2,
+            "false_alerts": 0,
+            "episodes": 1,
+            "episodes_caught": 1,
+            "hours": 0.5015432098765432
+          }
+        ]
+      }
+    },
+    "logreg": {
+      "thresholds": {
+        "V": 0.11,
+        "S": 0.66
+      },
+      "V": {
+        "sensitivity": 0.9720583669667805,
+        "ppv": 0.5005595523581136,
+        "f1": 0.6608273533136345,
+        "false_beats_per_hour": 283.12615384615384,
+        "missed_beats_per_hour": 8.156643356643356,
+        "alerts_per_hour": 50.20867132867133,
+        "false_alerts_per_hour": 22.838601398601398,
+        "episode_sensitivity": 0.9618768328445748,
+        "n_tp": 3131,
+        "n_fn": 90,
+        "n_fp": 3124,
+        "n_alerts": 554,
+        "n_false_alerts": 252,
+        "n_episodes": 341,
+        "n_episodes_caught": 328,
+        "n_hours": 11.033950617283951,
+        "ci95": {
+          "sensitivity": [
+            0.9393228877361796,
+            0.9864001945444437
+          ],
+          "ppv": [
+            0.21828837316531144,
+            0.7537387597886891
+          ],
+          "false_alerts_per_hour": [
+            9.87406993006993,
+            39.16548251748251
+          ]
+        }
+      },
+      "S": {
+        "sensitivity": 0.2901469787697333,
+        "ppv": 0.14304884594739667,
+        "f1": 0.1916232248786626,
+        "false_beats_per_hour": 289.3795804195804,
+        "missed_beats_per_hour": 118.1806993006993,
+        "alerts_per_hour": 44.31776223776224,
+        "false_alerts_per_hour": 32.89846153846154,
+        "episode_sensitivity": 0.588957055214724,
+        "n_tp": 533,
+        "n_fn": 1304,
+        "n_fp": 3193,
+        "n_alerts": 489,
+        "n_false_alerts": 363,
+        "n_episodes": 163,
+        "n_episodes_caught": 96,
+        "n_hours": 11.033950617283951,
+        "ci95": {
+          "sensitivity": [
+            0.17375848583234946,
+            0.8309708899917654
+          ],
+          "ppv": [
+            0.02947628939249051,
+            0.29607107104224245
+          ],
+          "false_alerts_per_hour": [
+            19.847832167832166,
+            47.85683916083916
+          ]
+        }
+      },
+      "per_record": {
+        "V": [
+          {
+            "tp": 1,
+            "fn": 0,
+            "fp": 0,
+            "alerts": 1,
+            "false_alerts": 0,
+            "episodes": 1,
+            "episodes_caught": 1,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 0,
+            "fn": 0,
+            "fp": 1,
+            "alerts": 1,
+            "false_alerts": 1,
+            "episodes": 0,
+            "episodes_caught": 0,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 41,
+            "fn": 0,
+            "fp": 305,
+            "alerts": 61,
+            "false_alerts": 33,
+            "episodes": 36,
+            "episodes_caught": 36,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 1,
+            "fn": 0,
+            "fp": 1281,
+            "alerts": 1,
+            "false_alerts": 0,
+            "episodes": 1,
+            "episodes_caught": 1,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 0,
+            "fn": 0,
+            "fp": 1,
+            "alerts": 1,
+            "false_alerts": 1,
+            "episodes": 0,
+            "episodes_caught": 0,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 0,
+            "fn": 0,
+            "fp": 258,
+            "alerts": 11,
+            "false_alerts": 11,
+            "episodes": 0,
+            "episodes_caught": 0,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 1,
+            "fn": 0,
+            "fp": 262,
+            "alerts": 42,
+            "false_alerts": 41,
+            "episodes": 1,
+            "episodes_caught": 1,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 0,
+            "fn": 3,
+            "fp": 0,
+            "alerts": 0,
+            "false_alerts": 0,
+            "episodes": 3,
+            "episodes_caught": 0,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 803,
+            "fn": 23,
+            "fp": 111,
+            "alerts": 18,
+            "false_alerts": 1,
+            "episodes": 21,
+            "episodes_caught": 21,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 13,
+            "fn": 6,
+            "fp": 159,
+            "alerts": 25,
+            "false_alerts": 13,
+            "episodes": 16,
+            "episodes_caught": 13,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 174,
+            "fn": 21,
+            "fp": 73,
+            "alerts": 69,
+            "false_alerts": 7,
+            "episodes": 65,
+            "episodes_caught": 64,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 0,
+            "fn": 0,
+            "fp": 12,
+            "alerts": 9,
+            "false_alerts": 9,
+            "episodes": 0,
+            "episodes_caught": 0,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 217,
+            "fn": 3,
+            "fp": 28,
+            "alerts": 29,
+            "false_alerts": 7,
+            "episodes": 24,
+            "episodes_caught": 24,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 248,
+            "fn": 8,
+            "fp": 84,
+            "alerts": 46,
+            "false_alerts": 0,
+            "episodes": 53,
+            "episodes_caught": 53,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 54,
+            "fn": 10,
+            "fp": 18,
+            "alerts": 44,
+            "false_alerts": 9,
+            "episodes": 38,
+            "episodes_caught": 34,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 391,
+            "fn": 5,
+            "fp": 13,
+            "alerts": 25,
+            "false_alerts": 0,
+            "episodes": 25,
+            "episodes_caught": 24,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 0,
+            "fn": 0,
+            "fp": 126,
+            "alerts": 38,
+            "false_alerts": 38,
+            "episodes": 0,
+            "episodes_caught": 0,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 355,
+            "fn": 7,
+            "fp": 76,
+            "alerts": 45,
+            "false_alerts": 0,
+            "episodes": 48,
+            "episodes_caught": 48,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 2,
+            "fn": 0,
+            "fp": 12,
+            "alerts": 9,
+            "false_alerts": 8,
+            "episodes": 1,
+            "episodes_caught": 1,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 0,
+            "fn": 0,
+            "fp": 142,
+            "alerts": 70,
+            "false_alerts": 70,
+            "episodes": 0,
+            "episodes_caught": 0,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 828,
+            "fn": 3,
+            "fp": 150,
+            "alerts": 4,
+            "false_alerts": 0,
+            "episodes": 5,
+            "episodes_caught": 5,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 2,
+            "fn": 1,
+            "fp": 12,
+            "alerts": 5,
+            "false_alerts": 3,
+            "episodes": 3,
+            "episodes_caught": 2,
+            "hours": 0.5015432098765432
+          }
+        ],
+        "S": [
+          {
+            "tp": 33,
+            "fn": 0,
+            "fp": 4,
+            "alerts": 29,
+            "false_alerts": 4,
+            "episodes": 25,
+            "episodes_caught": 25,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 1,
+            "fn": 1,
+            "fp": 10,
+            "alerts": 4,
+            "false_alerts": 3,
+            "episodes": 2,
+            "episodes_caught": 1,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 0,
+            "fn": 0,
+            "fp": 58,
+            "alerts": 14,
+            "false_alerts": 14,
+            "episodes": 0,
+            "episodes_caught": 0,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "alerts": 0,
+            "false_alerts": 0,
+            "episodes": 0,
+            "episodes_caught": 0,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 5,
+            "fn": 1,
+            "fp": 35,
+            "alerts": 24,
+            "false_alerts": 19,
+            "episodes": 6,
+            "episodes_caught": 5,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 1,
+            "fn": 0,
+            "fp": 0,
+            "alerts": 1,
+            "false_alerts": 0,
+            "episodes": 1,
+            "episodes_caught": 1,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 1,
+            "fn": 0,
+            "fp": 19,
+            "alerts": 6,
+            "false_alerts": 5,
+            "episodes": 1,
+            "episodes_caught": 1,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 0,
+            "fn": 0,
+            "fp": 15,
+            "alerts": 9,
+            "false_alerts": 9,
+            "episodes": 0,
+            "episodes_caught": 0,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 10,
+            "fn": 20,
+            "fp": 39,
+            "alerts": 33,
+            "false_alerts": 23,
+            "episodes": 28,
+            "episodes_caught": 10,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 40,
+            "fn": 15,
+            "fp": 330,
+            "alerts": 18,
+            "false_alerts": 11,
+            "episodes": 9,
+            "episodes_caught": 7,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 1,
+            "fn": 21,
+            "fp": 80,
+            "alerts": 52,
+            "false_alerts": 51,
+            "episodes": 18,
+            "episodes_caught": 1,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 0,
+            "fn": 0,
+            "fp": 6,
+            "alerts": 6,
+            "false_alerts": 6,
+            "episodes": 0,
+            "episodes_caught": 0,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 0,
+            "fn": 28,
+            "fp": 0,
+            "alerts": 0,
+            "false_alerts": 0,
+            "episodes": 22,
+            "episodes_caught": 0,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 0,
+            "fn": 0,
+            "fp": 39,
+            "alerts": 35,
+            "false_alerts": 35,
+            "episodes": 0,
+            "episodes_caught": 0,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 4,
+            "fn": 3,
+            "fp": 802,
+            "alerts": 11,
+            "false_alerts": 8,
+            "episodes": 3,
+            "episodes_caught": 3,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 0,
+            "fn": 0,
+            "fp": 117,
+            "alerts": 54,
+            "false_alerts": 54,
+            "episodes": 0,
+            "episodes_caught": 0,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 193,
+            "fn": 16,
+            "fp": 684,
+            "alerts": 35,
+            "false_alerts": 18,
+            "episodes": 33,
+            "episodes_caught": 33,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 3,
+            "fn": 0,
+            "fp": 442,
+            "alerts": 41,
+            "false_alerts": 38,
+            "episodes": 3,
+            "episodes_caught": 3,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 0,
+            "fn": 1,
+            "fp": 224,
+            "alerts": 14,
+            "false_alerts": 14,
+            "episodes": 1,
+            "episodes_caught": 0,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 220,
+            "fn": 1162,
+            "fp": 0,
+            "alerts": 51,
+            "false_alerts": 0,
+            "episodes": 5,
+            "episodes_caught": 5,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 0,
+            "fn": 7,
+            "fp": 286,
+            "alerts": 48,
+            "false_alerts": 48,
+            "episodes": 5,
+            "episodes_caught": 0,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 21,
+            "fn": 29,
+            "fp": 3,
+            "alerts": 4,
+            "false_alerts": 3,
+            "episodes": 1,
+            "episodes_caught": 1,
+            "hours": 0.5015432098765432
+          }
+        ]
+      }
+    },
+    "gbm": {
+      "thresholds": {
+        "V": 0.58,
+        "S": 0.27
+      },
+      "V": {
+        "sensitivity": 0.9670909655386526,
+        "ppv": 0.9248812351543944,
+        "f1": 0.9455152526938837,
+        "false_beats_per_hour": 22.92923076923077,
+        "missed_beats_per_hour": 9.606713286713287,
+        "alerts_per_hour": 37.79244755244755,
+        "false_alerts_per_hour": 7.7034965034965035,
+        "episode_sensitivity": 0.967741935483871,
+        "n_tp": 3115,
+        "n_fn": 106,
+        "n_fp": 253,
+        "n_alerts": 417,
+        "n_false_alerts": 85,
+        "n_episodes": 341,
+        "n_episodes_caught": 330,
+        "n_hours": 11.033950617283951,
+        "ci95": {
+          "sensitivity": [
+            0.9394033386788023,
+            0.980465160596962
+          ],
+          "ppv": [
+            0.7632842229144984,
+            0.9806473566143129
+          ],
+          "false_alerts_per_hour": [
+            1.8125874125874126,
+            16.406181818181814
+          ]
+        }
+      },
+      "S": {
+        "sensitivity": 0.9129014697876974,
+        "ppv": 0.2825610783487784,
+        "f1": 0.4315491507977354,
+        "false_beats_per_hour": 385.89986013986015,
+        "missed_beats_per_hour": 14.500699300699301,
+        "alerts_per_hour": 42.86769230769231,
+        "false_alerts_per_hour": 32.173426573426575,
+        "episode_sensitivity": 0.8343558282208589,
+        "n_tp": 1677,
+        "n_fn": 160,
+        "n_fp": 4258,
+        "n_alerts": 473,
+        "n_false_alerts": 355,
+        "n_episodes": 163,
+        "n_episodes_caught": 136,
+        "n_hours": 11.033950617283951,
+        "ci95": {
+          "sensitivity": [
+            0.6458947456773544,
+            0.9716065357834639
+          ],
+          "ppv": [
+            0.03567252988964091,
+            0.5847047563580481
+          ],
+          "false_alerts_per_hour": [
+            16.940895104895105,
+            49.939048951048946
+          ]
+        }
+      },
+      "per_record": {
+        "V": [
+          {
+            "tp": 1,
+            "fn": 0,
+            "fp": 0,
+            "alerts": 1,
+            "false_alerts": 0,
+            "episodes": 1,
+            "episodes_caught": 1,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "alerts": 0,
+            "false_alerts": 0,
+            "episodes": 0,
+            "episodes_caught": 0,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 41,
+            "fn": 0,
+            "fp": 88,
+            "alerts": 40,
+            "false_alerts": 5,
+            "episodes": 36,
+            "episodes_caught": 36,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 1,
+            "fn": 0,
+            "fp": 42,
+            "alerts": 19,
+            "false_alerts": 18,
+            "episodes": 1,
+            "episodes_caught": 1,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "alerts": 0,
+            "false_alerts": 0,
+            "episodes": 0,
+            "episodes_caught": 0,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 0,
+            "fn": 0,
+            "fp": 15,
+            "alerts": 13,
+            "false_alerts": 13,
+            "episodes": 0,
+            "episodes_caught": 0,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 1,
+            "fn": 0,
+            "fp": 0,
+            "alerts": 1,
+            "false_alerts": 0,
+            "episodes": 1,
+            "episodes_caught": 1,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 0,
+            "fn": 3,
+            "fp": 0,
+            "alerts": 0,
+            "false_alerts": 0,
+            "episodes": 3,
+            "episodes_caught": 0,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 800,
+            "fn": 26,
+            "fp": 2,
+            "alerts": 21,
+            "false_alerts": 0,
+            "episodes": 21,
+            "episodes_caught": 21,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 16,
+            "fn": 3,
+            "fp": 4,
+            "alerts": 15,
+            "false_alerts": 1,
+            "episodes": 16,
+            "episodes_caught": 14,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 170,
+            "fn": 25,
+            "fp": 7,
+            "alerts": 65,
+            "false_alerts": 0,
+            "episodes": 65,
+            "episodes_caught": 64,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "alerts": 0,
+            "false_alerts": 0,
+            "episodes": 0,
+            "episodes_caught": 0,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 214,
+            "fn": 6,
+            "fp": 3,
+            "alerts": 25,
+            "false_alerts": 1,
+            "episodes": 24,
+            "episodes_caught": 24,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 242,
+            "fn": 14,
+            "fp": 4,
+            "alerts": 55,
+            "false_alerts": 0,
+            "episodes": 53,
+            "episodes_caught": 53,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 58,
+            "fn": 6,
+            "fp": 0,
+            "alerts": 35,
+            "false_alerts": 0,
+            "episodes": 38,
+            "episodes_caught": 35,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 392,
+            "fn": 4,
+            "fp": 0,
+            "alerts": 25,
+            "false_alerts": 0,
+            "episodes": 25,
+            "episodes_caught": 24,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 0,
+            "fn": 0,
+            "fp": 66,
+            "alerts": 38,
+            "false_alerts": 38,
+            "episodes": 0,
+            "episodes_caught": 0,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 358,
+            "fn": 4,
+            "fp": 7,
+            "alerts": 47,
+            "false_alerts": 0,
+            "episodes": 48,
+            "episodes_caught": 48,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 2,
+            "fn": 0,
+            "fp": 0,
+            "alerts": 1,
+            "false_alerts": 0,
+            "episodes": 1,
+            "episodes_caught": 1,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 0,
+            "fn": 0,
+            "fp": 12,
+            "alerts": 9,
+            "false_alerts": 9,
+            "episodes": 0,
+            "episodes_caught": 0,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 817,
+            "fn": 14,
+            "fp": 3,
+            "alerts": 5,
+            "false_alerts": 0,
+            "episodes": 5,
+            "episodes_caught": 5,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 2,
+            "fn": 1,
+            "fp": 0,
+            "alerts": 2,
+            "false_alerts": 0,
+            "episodes": 3,
+            "episodes_caught": 2,
+            "hours": 0.5015432098765432
+          }
+        ],
+        "S": [
+          {
+            "tp": 33,
+            "fn": 0,
+            "fp": 3,
+            "alerts": 26,
+            "false_alerts": 1,
+            "episodes": 25,
+            "episodes_caught": 25,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 2,
+            "fn": 0,
+            "fp": 24,
+            "alerts": 5,
+            "false_alerts": 3,
+            "episodes": 2,
+            "episodes_caught": 2,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 0,
+            "fn": 0,
+            "fp": 12,
+            "alerts": 7,
+            "false_alerts": 7,
+            "episodes": 0,
+            "episodes_caught": 0,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 0,
+            "fn": 0,
+            "fp": 2,
+            "alerts": 2,
+            "false_alerts": 2,
+            "episodes": 0,
+            "episodes_caught": 0,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 6,
+            "fn": 0,
+            "fp": 207,
+            "alerts": 83,
+            "false_alerts": 77,
+            "episodes": 6,
+            "episodes_caught": 6,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 1,
+            "fn": 0,
+            "fp": 3,
+            "alerts": 1,
+            "false_alerts": 0,
+            "episodes": 1,
+            "episodes_caught": 1,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 1,
+            "fn": 0,
+            "fp": 106,
+            "alerts": 5,
+            "false_alerts": 4,
+            "episodes": 1,
+            "episodes_caught": 1,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 0,
+            "fn": 0,
+            "fp": 197,
+            "alerts": 59,
+            "false_alerts": 59,
+            "episodes": 0,
+            "episodes_caught": 0,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 29,
+            "fn": 1,
+            "fp": 68,
+            "alerts": 51,
+            "false_alerts": 26,
+            "episodes": 28,
+            "episodes_caught": 27,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 41,
+            "fn": 14,
+            "fp": 594,
+            "alerts": 10,
+            "false_alerts": 4,
+            "episodes": 9,
+            "episodes_caught": 7,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 4,
+            "fn": 18,
+            "fp": 448,
+            "alerts": 21,
+            "false_alerts": 18,
+            "episodes": 18,
+            "episodes_caught": 4,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 0,
+            "fn": 0,
+            "fp": 3,
+            "alerts": 2,
+            "false_alerts": 2,
+            "episodes": 0,
+            "episodes_caught": 0,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 25,
+            "fn": 3,
+            "fp": 7,
+            "alerts": 27,
+            "false_alerts": 7,
+            "episodes": 22,
+            "episodes_caught": 20,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 0,
+            "fn": 0,
+            "fp": 52,
+            "alerts": 29,
+            "false_alerts": 29,
+            "episodes": 0,
+            "episodes_caught": 0,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 7,
+            "fn": 0,
+            "fp": 671,
+            "alerts": 11,
+            "false_alerts": 9,
+            "episodes": 3,
+            "episodes_caught": 3,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 0,
+            "fn": 0,
+            "fp": 417,
+            "alerts": 38,
+            "false_alerts": 38,
+            "episodes": 0,
+            "episodes_caught": 0,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 131,
+            "fn": 78,
+            "fp": 639,
+            "alerts": 27,
+            "false_alerts": 13,
+            "episodes": 33,
+            "episodes_caught": 27,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 3,
+            "fn": 0,
+            "fp": 150,
+            "alerts": 41,
+            "false_alerts": 38,
+            "episodes": 3,
+            "episodes_caught": 3,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 0,
+            "fn": 1,
+            "fp": 652,
+            "alerts": 16,
+            "false_alerts": 16,
+            "episodes": 1,
+            "episodes_caught": 0,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 1356,
+            "fn": 26,
+            "fp": 1,
+            "alerts": 5,
+            "false_alerts": 0,
+            "episodes": 5,
+            "episodes_caught": 5,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 6,
+            "fn": 1,
+            "fp": 1,
+            "alerts": 5,
+            "false_alerts": 1,
+            "episodes": 5,
+            "episodes_caught": 4,
+            "hours": 0.5015432098765432
+          },
+          {
+            "tp": 32,
+            "fn": 18,
+            "fp": 1,
+            "alerts": 2,
+            "false_alerts": 1,
+            "episodes": 1,
+            "episodes_caught": 1,
+            "hours": 0.5015432098765432
+          }
+        ]
+      }
+    }
+  },
+  "seed_variance": [
+    {
+      "seed": 42,
+      "veb_se": 0.9670909655386526,
+      "veb_ppv": 0.9248812351543944,
+      "sveb_se": 0.9129014697876974,
+      "sveb_ppv": 0.2825610783487784
+    },
+    {
+      "seed": 43,
+      "veb_se": 0.9664700403601366,
+      "veb_ppv": 0.9180182836921262,
+      "sveb_se": 0.6597713663581927,
+      "sveb_ppv": 0.26654937321310757
+    },
+    {
+      "seed": 44,
+      "veb_se": 0.9658491151816206,
+      "veb_ppv": 0.9256173757810175,
+      "sveb_se": 0.688622754491018,
+      "sveb_ppv": 0.2774731300723843
+    }
+  ],
+  "qrs_detector_test": {
+    "sensitivity": 0.9964998390730608,
+    "ppv": 0.99875,
+    "missed": 174,
+    "false": 62,
+    "reference_beats": 49712
+  },
+  "test_hours": 11.033950617283951,
+  "veb_curves": {
+    "rule": [
+      [
+        0.001,
+        0.944427196522819,
+        0.6983471074380165,
+        11.69118881118881
+      ],
+      [
+        0.002,
+        0.943185346165787,
+        0.7,
+        11.60055944055944
+      ],
+      [
+        0.003,
+        0.942874883576529,
+        0.7025213971778858,
+        11.60055944055944
+      ],
+      [
+        0.004,
+        0.941943495808755,
+        0.7049256505576208,
+        11.50993006993007
+      ],
+      [
+        0.005,
+        0.9416330332194971,
+        0.7074877536738978,
+        11.328671328671328
+      ],
+      [
+        0.006,
+        0.941012108040981,
+        0.7101686972820993,
+        11.147412587412587
+      ],
+      [
+        0.007,
+        0.9400807202732071,
+        0.7123029875323453,
+        10.875524475524475
+      ],
+      [
+        0.008,
+        0.9372865569698852,
+        0.7138803499645306,
+        10.875524475524475
+      ],
+      [
+        0.009,
+        0.9351133188450792,
+        0.71526953217763,
+        10.966153846153846
+      ],
+      [
+        0.01,
+        0.9341819310773052,
+        0.7167698904240114,
+        10.966153846153846
+      ],
+      [
+        0.02,
+        0.9158646383110836,
+        0.7386079118678017,
+        10.603636363636364
+      ],
+      [
+        0.03,
+        0.9022042843837318,
+        0.7497420020639834,
+        10.331748251748252
+      ],
+      [
+        0.04,
+        0.892890406705992,
+        0.7592397043294614,
+        10.15048951048951
+      ],
+      [
+        0.05,
+        0.8733312635827383,
+        0.7837837837837838,
+        11.238041958041958
+      ],
+      [
+        0.06,
+        0.8661906240298044,
+        0.7923885259869355,
+        10.241118881118881
+      ],
+      [
+        0.07,
+        0.8627755355479665,
+        0.7983338121229532,
+        10.05986013986014
+      ],
+      [
+        0.08,
+        0.8578081341198386,
+        0.8041327124563445,
+        9.787972027972028
+      ],
+      [
+        0.09,
+        0.8413536168891649,
+        0.8259676927765925,
+        10.513006993006993
+      ],
+      [
+        0.1,
+        0.837007140639553,
+        0.8300492610837439,
+        10.331748251748252
+      ],
+      [
+        0.11,
+        0.828003725551071,
+        0.8336980306345733,
+        9.787972027972028
+      ],
+      [
+        0.12,
+        0.8099968953741075,
+        0.8526143790849673,
+        9.062937062937063
+      ],
+      [
+        0.13,
+        0.8050294939459796,
+        0.8560581049851436,
+        9.153566433566434
+      ],
+      [
+        0.14,
+        0.8009934802856256,
+        0.8585690515806988,
+        9.153566433566434
+      ],
+      [
+        0.15,
+        0.7966470040360136,
+        0.8631012445341406,
+        9.062937062937063
+      ],
+      [
+        0.16,
+        0.7826761875194039,
+        0.8756512678013199,
+        7.340979020979021
+      ],
+      [
+        0.17,
+        0.77708786091276,
+        0.8764005602240896,
+        7.431608391608392
+      ],
+      [
+        0.18,
+        0.773051847252406,
+        0.8776876982728234,
+        7.2503496503496505
+      ],
+      [
+        0.19,
+        0.7553554796647004,
+        0.881841246828561,
+        5.981538461538461
+      ],
+      [
+        0.2,
+        0.7506985408258305,
+        0.8834490317866277,
+        5.80027972027972
+      ],
+      [
+        0.21,
+        0.7451102142191866,
+        0.8852821836960532,
+        5.619020979020979
+      ],
+      [
+        0.22,
+        0.7398323502018007,
+        0.8885160328113348,
+        5.528391608391608
+      ],
+      [
+        0.23,
+        0.723377832971127,
+        0.8906727828746177,
+        5.075244755244755
+      ],
+      [
+        0.24,
+        0.717168581185967,
+        0.8918918918918919,
+        4.712727272727273
+      ],
+      [
+        0.25,
+        0.7112697919900652,
+        0.8924814959096221,
+        4.712727272727273
+      ],
+      [
+        0.26,
+        0.6957466625271654,
+        0.8928286852589642,
+        4.622097902097902
+      ],
+      [
+        0.27,
+        0.6882955603849736,
+        0.892512077294686,
+        4.622097902097902
+      ],
+      [
+        0.28,
+        0.6761875194039119,
+        0.8911620294599017,
+        4.622097902097902
+      ],
+      [
+        0.29,
+        0.665942253958398,
+        0.8915211970074813,
+        4.531468531468532
+      ],
+      [
+        0.3,
+        0.6470040360136603,
+        0.8902178556172576,
+        4.531468531468532
+      ],
+      [
+        0.31,
+        0.6373796957466625,
+        0.8895147313691508,
+        4.531468531468532
+      ],
+      [
+        0.32,
+        0.6280658180689227,
+        0.8880597014925373,
+        4.531468531468532
+      ],
+      [
+        0.33,
+        0.6081962123564111,
+        0.885623869801085,
+        4.531468531468532
+      ],
+      [
+        0.34,
+        0.5954672461968333,
+        0.8846863468634686,
+        4.531468531468532
+      ],
+      [
+        0.35,
+        0.5830487426265135,
+        0.884180790960452,
+        4.622097902097902
+      ],
+      [
+        0.36,
+        0.5724930145917417,
+        0.8827190043082814,
+        4.622097902097902
+      ],
+      [
+        0.37,
+        0.554486184414778,
+        0.8811050814010853,
+        4.622097902097902
+      ],
+      [
+        0.38,
+        0.5417572182552003,
+        0.8799798285426123,
+        4.622097902097902
+      ],
+      [
+        0.39,
+        0.5299596398633964,
+        0.8808049535603715,
+        4.893986013986014
+      ],
+      [
+        0.4,
+        0.5147469729897547,
+        0.8795755968169762,
+        4.893986013986014
+      ],
+      [
+        0.41,
+        0.5094691089723689,
+        0.8794212218649518,
+        4.8033566433566435
+      ],
+      [
+        0.42,
+        0.500465693883887,
+        0.8784741144414169,
+        4.622097902097902
+      ],
+      [
+        0.43,
+        0.4936355169202111,
+        0.8774834437086093,
+        4.622097902097902
+      ],
+      [
+        0.44,
+        0.4778019248680534,
+        0.8744318181818181,
+        4.531468531468532
+      ],
+      [
+        0.45,
+        0.47376591120769945,
+        0.8744985673352436,
+        4.531468531468532
+      ],
+      [
+        0.46,
+        0.46910897236882954,
+        0.8739155581260845,
+        4.531468531468532
+      ],
+      [
+        0.47,
+        0.4548276932629618,
+        0.8730631704410012,
+        4.531468531468532
+      ],
+      [
+        0.48,
+        0.4511021421918659,
+        0.8731971153846154,
+        4.531468531468532
+      ],
+      [
+        0.49,
+        0.44675566594225397,
+        0.8742405832320778,
+        4.622097902097902
+      ],
+      [
+        0.5,
+        0.43402669978267616,
+        0.8710280373831776,
+        4.622097902097902
+      ],
+      [
+        0.51,
+        0.43092207389009624,
+        0.8713119899560577,
+        4.531468531468532
+      ],
+      [
+        0.52,
+        0.42719652281900033,
+        0.8708860759493671,
+        4.531468531468532
+      ],
+      [
+        0.53,
+        0.42533374728345236,
+        0.8703939008894537,
+        4.531468531468532
+      ],
+      [
+        0.54,
+        0.4082583048742627,
+        0.8668424522083059,
+        4.622097902097902
+      ],
+      [
+        0.55,
+        0.4067059919279727,
+        0.8675496688741722,
+        4.531468531468532
+      ],
+      [
+        0.56,
+        0.4032909034461347,
+        0.8671562082777036,
+        4.531468531468532
+      ],
+      [
+        0.57,
+        0.386836386215461,
+        0.864677307425399,
+        4.531468531468532
+      ],
+      [
+        0.58,
+        0.38590499844768705,
+        0.8655988857938719,
+        4.531468531468532
+      ],
+      [
+        0.59,
+        0.3849736106799131,
+        0.867739678096571,
+        4.3502097902097905
+      ],
+      [
+        0.6,
+        0.38248990996584914,
+        0.8669950738916257,
+        4.3502097902097905
+      ],
+      [
+        0.61,
+        0.3666563179136914,
+        0.8652014652014652,
+        4.259580419580419
+      ],
+      [
+        0.62,
+        0.36417261719962746,
+        0.8656826568265683,
+        4.168951048951048
+      ],
+      [
+        0.63,
+        0.3619993790748215,
+        0.8656273199703044,
+        4.168951048951048
+      ],
+      [
+        0.64,
+        0.3458553244334058,
+        0.8628969790859798,
+        4.3502097902097905
+      ],
+      [
+        0.65,
+        0.3436820863085998,
+        0.8628215120810601,
+        4.3502097902097905
+      ],
+      [
+        0.66,
+        0.34150884818379384,
+        0.8620689655172413,
+        4.3502097902097905
+      ],
+      [
+        0.67,
+        0.3402669978267619,
+        0.8616352201257862,
+        4.3502097902097905
+      ],
+      [
+        0.68,
+        0.3225706302390562,
+        0.862240663900415,
+        4.440839160839161
+      ],
+      [
+        0.69,
+        0.3216392424712822,
+        0.8618968386023295,
+        4.440839160839161
+      ],
+      [
+        0.7,
+        0.3188450791679603,
+        0.8644781144781145,
+        4.259580419580419
+      ],
+      [
+        0.71,
+        0.3008382489909966,
+        0.8682795698924731,
+        3.9876923076923076
+      ],
+      [
+        0.72,
+        0.3005277864017386,
+        0.8689407540394973,
+        3.9876923076923076
+      ],
+      [
+        0.73,
+        0.2999068612232226,
+        0.8702702702702703,
+        3.9876923076923076
+      ],
+      [
+        0.74,
+        0.2989754734554486,
+        0.8699186991869918,
+        3.9876923076923076
+      ],
+      [
+        0.75,
+        0.28127910586774296,
+        0.8787584869059166,
+        3.6251748251748253
+      ],
+      [
+        0.76,
+        0.279416330332195,
+        0.87890625,
+        3.534545454545454
+      ],
+      [
+        0.77,
+        0.27848494256442097,
+        0.8794117647058823,
+        3.534545454545454
+      ],
+      [
+        0.78,
+        0.2598571872089413,
+        0.8801261829652997,
+        3.353286713286713
+      ],
+      [
+        0.79,
+        0.25861533685190935,
+        0.8796198521647307,
+        3.353286713286713
+      ],
+      [
+        0.8,
+        0.25830487426265136,
+        0.8804232804232804,
+        3.353286713286713
+      ],
+      [
+        0.81,
+        0.2576839490841354,
+        0.881104033970276,
+        3.353286713286713
+      ],
+      [
+        0.82,
+        0.2396771189071717,
+        0.892485549132948,
+        2.3563636363636364
+      ],
+      [
+        0.83,
+        0.23843526855013972,
+        0.8940628637951106,
+        2.3563636363636364
+      ],
+      [
+        0.84,
+        0.2381248059608817,
+        0.8949824970828472,
+        2.3563636363636364
+      ],
+      [
+        0.85,
+        0.20863085998137224,
+        0.8877146631439894,
+        2.1751048951048952
+      ],
+      [
+        0.86,
+        0.20738900962434026,
+        0.8871181938911022,
+        2.1751048951048952
+      ],
+      [
+        0.87,
+        0.20645762185656627,
+        0.8878504672897196,
+        2.084475524475524
+      ],
+      [
+        0.88,
+        0.2055262340887923,
+        0.8873994638069705,
+        2.084475524475524
+      ],
+      [
+        0.89,
+        0.16920211114560696,
+        0.8664546899841018,
+        2.1751048951048952
+      ],
+      [
+        0.9,
+        0.16889164855634897,
+        0.8662420382165605,
+        2.1751048951048952
+      ],
+      [
+        0.91,
+        0.16889164855634897,
+        0.8662420382165605,
+        2.1751048951048952
+      ],
+      [
+        0.92,
+        0.12977336230984166,
+        0.8393574297188755,
+        2.084475524475524
+      ],
+      [
+        0.93,
+        0.12977336230984166,
+        0.8393574297188755,
+        2.084475524475524
+      ],
+      [
+        0.94,
+        0.12977336230984166,
+        0.8393574297188755,
+        2.084475524475524
+      ],
+      [
+        0.95,
+        0.12946289972058367,
+        0.8390342052313883,
+        2.084475524475524
+      ],
+      [
+        0.96,
+        0.0946910897236883,
+        0.7942708333333334,
+        2.084475524475524
+      ],
+      [
+        0.97,
+        0.09407016454517231,
+        0.7931937172774869,
+        2.084475524475524
+      ],
+      [
+        0.98,
+        0.09407016454517231,
+        0.7931937172774869,
+        2.084475524475524
+      ],
+      [
+        0.99,
+        0.06892269481527476,
+        0.7449664429530202,
+        1.9938461538461538
+      ]
+    ],
+    "logreg": [
+      [
+        0.001,
+        0.9857187208941323,
+        0.08037364250816394,
+        10.05986013986014
+      ],
+      [
+        0.002,
+        0.9847873331263582,
+        0.09399075500770417,
+        9.96923076923077
+      ],
+      [
+        0.003,
+        0.9841664079478423,
+        0.11194688702899318,
+        16.585174825174825
+      ],
+      [
+        0.004,
+        0.9841664079478423,
+        0.1279877260981912,
+        25.013706293706292
+      ],
+      [
+        0.005,
+        0.9841664079478423,
+        0.14067631135173517,
+        26.46377622377622
+      ],
+      [
+        0.006,
+        0.9838559453585843,
+        0.15045340169966293,
+        26.645034965034963
+      ],
+      [
+        0.007,
+        0.9835454827693263,
+        0.158828837862228,
+        24.107412587412586
+      ],
+      [
+        0.008,
+        0.9829245575908103,
+        0.16598511062178883,
+        24.107412587412586
+      ],
+      [
+        0.009,
+        0.9826140950015523,
+        0.17236684457030824,
+        24.741818181818182
+      ],
+      [
+        0.01,
+        0.9819931698230363,
+        0.17827753353624168,
+        24.56055944055944
+      ],
+      [
+        0.02,
+        0.9798199316982303,
+        0.22755786285961496,
+        22.204195804195802
+      ],
+      [
+        0.03,
+        0.9795094691089724,
+        0.27060639849043655,
+        20.21034965034965
+      ],
+      [
+        0.04,
+        0.9788885439304564,
+        0.3152369526094781,
+        19.93846153846154
+      ],
+      [
+        0.05,
+        0.9770257683949084,
+        0.35559322033898305,
+        21.75104895104895
+      ],
+      [
+        0.06,
+        0.9760943806271344,
+        0.3898809523809524,
+        22.476083916083915
+      ],
+      [
+        0.07,
+        0.9757839180378765,
+        0.41889910702385713,
+        23.20111888111888
+      ],
+      [
+        0.08,
+        0.9751629928593605,
+        0.4460380573700653,
+        23.38237762237762
+      ],
+      [
+        0.09,
+        0.9736106799130705,
+        0.46764091858037576,
+        22.838601398601398
+      ],
+      [
+        0.1,
+        0.9726792921452965,
+        0.4856611378080918,
+        22.747972027972025
+      ],
+      [
+        0.11,
+        0.9720583669667805,
+        0.5005595523581136,
+        22.838601398601398
+      ],
+      [
+        0.12,
+        0.9708165166097485,
+        0.5177152317880794,
+        22.385454545454543
+      ],
+      [
+        0.13,
+        0.9698851288419745,
+        0.5321069664452394,
+        21.932307692307692
+      ],
+      [
+        0.14,
+        0.9689537410742005,
+        0.5455339975528753,
+        21.932307692307692
+      ],
+      [
+        0.15,
+        0.9683328158956845,
+        0.5596626592499552,
+        21.297902097902096
+      ],
+      [
+        0.16,
+        0.9677118907171686,
+        0.5714023831347388,
+        21.297902097902096
+      ],
+      [
+        0.17,
+        0.9670909655386526,
+        0.5814821728579429,
+        20.935384615384613
+      ],
+      [
+        0.18,
+        0.9664700403601366,
+        0.5936308161708619,
+        20.57286713286713
+      ],
+      [
+        0.19,
+        0.9655386525923626,
+        0.6035319231515622,
+        19.575944055944056
+      ],
+      [
+        0.2,
+        0.9646072648245886,
+        0.6130623520126283,
+        19.757202797202797
+      ],
+      [
+        0.21,
+        0.9642968022353307,
+        0.6228193302586725,
+        19.485314685314684
+      ],
+      [
+        0.22,
+        0.9639863396460726,
+        0.6305848903330625,
+        18.85090909090909
+      ],
+      [
+        0.23,
+        0.9636758770568147,
+        0.638946068340881,
+        18.66965034965035
+      ],
+      [
+        0.24,
+        0.9630549518782987,
+        0.6478696741854637,
+        19.304055944055943
+      ],
+      [
+        0.25,
+        0.9621235641105247,
+        0.6565677966101695,
+        18.76027972027972
+      ],
+      [
+        0.26,
+        0.9615026389320087,
+        0.6638799571275456,
+        18.76027972027972
+      ],
+      [
+        0.27,
+        0.9608817137534927,
+        0.6702035513209181,
+        18.76027972027972
+      ],
+      [
+        0.28,
+        0.9608817137534927,
+        0.675764192139738,
+        18.579020979020978
+      ],
+      [
+        0.29,
+        0.9605712511642347,
+        0.6836058329650906,
+        18.397762237762237
+      ],
+      [
+        0.3,
+        0.9596398633964607,
+        0.6893398751115076,
+        18.48839160839161
+      ],
+      [
+        0.31,
+        0.9596398633964607,
+        0.6958577217469608,
+        18.307132867132868
+      ],
+      [
+        0.32,
+        0.9590189382179447,
+        0.6998187584956955,
+        18.397762237762237
+      ],
+      [
+        0.33,
+        0.9590189382179447,
+        0.7065416285452882,
+        18.579020979020978
+      ],
+      [
+        0.34,
+        0.9577770878609128,
+        0.7114852398523985,
+        19.032167832167833
+      ],
+      [
+        0.35,
+        0.9568457000931387,
+        0.7174115456238361,
+        19.304055944055943
+      ],
+      [
+        0.36,
+        0.9559143123253648,
+        0.7222613183204316,
+        19.304055944055943
+      ],
+      [
+        0.37,
+        0.9556038497361068,
+        0.7273156899810964,
+        19.1227972027972
+      ],
+      [
+        0.38,
+        0.9540515367898168,
+        0.7321896592804384,
+        19.304055944055943
+      ],
+      [
+        0.39,
+        0.9534306116113008,
+        0.7385762385762386,
+        19.666573426573425
+      ],
+      [
+        0.4,
+        0.9524992238435268,
+        0.7437575757575757,
+        19.575944055944056
+      ],
+      [
+        0.41,
+        0.9521887612542689,
+        0.750795593635251,
+        19.485314685314684
+      ],
+      [
+        0.42,
+        0.9518782986650108,
+        0.7549864565377986,
+        19.666573426573425
+      ],
+      [
+        0.43,
+        0.9503259857187208,
+        0.7591765873015873,
+        19.575944055944056
+      ],
+      [
+        0.44,
+        0.9493945979509469,
+        0.7631644621911655,
+        19.666573426573425
+      ],
+      [
+        0.45,
+        0.9490841353616889,
+        0.7688631790744467,
+        19.575944055944056
+      ],
+      [
+        0.46,
+        0.9490841353616889,
+        0.7737281700835231,
+        19.666573426573425
+      ],
+      [
+        0.47,
+        0.947842285004657,
+        0.7770425044540595,
+        19.394685314685315
+      ],
+      [
+        0.48,
+        0.9469108972368829,
+        0.7838601901824723,
+        19.032167832167833
+      ],
+      [
+        0.49,
+        0.945979509469109,
+        0.7897874546397097,
+        18.85090909090909
+      ],
+      [
+        0.5,
+        0.945669046879851,
+        0.7946777980693973,
+        18.48839160839161
+      ],
+      [
+        0.51,
+        0.944737659112077,
+        0.7978500262191924,
+        18.307132867132868
+      ],
+      [
+        0.52,
+        0.944116733933561,
+        0.8021630176734371,
+        18.216503496503496
+      ],
+      [
+        0.53,
+        0.943495808755045,
+        0.8046068308181096,
+        18.307132867132868
+      ],
+      [
+        0.54,
+        0.942874883576529,
+        0.8081426290580096,
+        18.307132867132868
+      ],
+      [
+        0.55,
+        0.942564420987271,
+        0.8102481985588471,
+        18.307132867132868
+      ],
+      [
+        0.56,
+        0.9416330332194971,
+        0.8137912530185135,
+        18.307132867132868
+      ],
+      [
+        0.57,
+        0.941322570630239,
+        0.8168103448275862,
+        17.944615384615386
+      ],
+      [
+        0.58,
+        0.941322570630239,
+        0.8214575995665131,
+        17.944615384615386
+      ],
+      [
+        0.59,
+        0.9407016454517231,
+        0.8253881776082811,
+        17.763356643356644
+      ],
+      [
+        0.6,
+        0.9394597950946911,
+        0.8285870755750274,
+        17.31020979020979
+      ],
+      [
+        0.61,
+        0.9385284073269171,
+        0.8332414553472988,
+        17.21958041958042
+      ],
+      [
+        0.62,
+        0.9379074821484011,
+        0.838002773925104,
+        16.857062937062935
+      ],
+      [
+        0.63,
+        0.9363551692021111,
+        0.842222842781346,
+        16.403916083916084
+      ],
+      [
+        0.64,
+        0.9348028562558212,
+        0.8460241640910368,
+        15.95076923076923
+      ],
+      [
+        0.65,
+        0.9335610058987892,
+        0.8496750494489969,
+        15.225734265734266
+      ],
+      [
+        0.66,
+        0.9323191555417573,
+        0.852882703777336,
+        15.044475524475525
+      ],
+      [
+        0.67,
+        0.9307668425954673,
+        0.8548617051611064,
+        14.863216783216783
+      ],
+      [
+        0.68,
+        0.9285936044706613,
+        0.8609671848013817,
+        13.866293706293705
+      ],
+      [
+        0.69,
+        0.9264203663458553,
+        0.8659315147997678,
+        13.14125874125874
+      ],
+      [
+        0.7,
+        0.9254889785780813,
+        0.8693496646252552,
+        12.597482517482517
+      ],
+      [
+        0.71,
+        0.9242471282210494,
+        0.8727645851656406,
+        12.416223776223775
+      ],
+      [
+        0.72,
+        0.9226948152747594,
+        0.8774726896958961,
+        11.781818181818181
+      ],
+      [
+        0.73,
+        0.9205215771499534,
+        0.8800831107153458,
+        11.056783216783217
+      ],
+      [
+        0.74,
+        0.9195901893821794,
+        0.8818100625186067,
+        10.875524475524475
+      ],
+      [
+        0.75,
+        0.9167960260788575,
+        0.8854572713643178,
+        10.603636363636364
+      ],
+      [
+        0.76,
+        0.9155541757218255,
+        0.8893244873341375,
+        9.878601398601399
+      ],
+      [
+        0.77,
+        0.9133809375970195,
+        0.8928679817905918,
+        9.153566433566434
+      ],
+      [
+        0.78,
+        0.9102763117044396,
+        0.8966360856269113,
+        8.700419580419581
+      ],
+      [
+        0.79,
+        0.9084135361688916,
+        0.9005847953216374,
+        8.156643356643356
+      ],
+      [
+        0.8,
+        0.9049984476870537,
+        0.9035957842529448,
+        7.975384615384615
+      ],
+      [
+        0.81,
+        0.9022042843837318,
+        0.9061428125974431,
+        7.612867132867133
+      ],
+      [
+        0.82,
+        0.8997205836696678,
+        0.9090338770388958,
+        7.340979020979021
+      ],
+      [
+        0.83,
+        0.8959950325985718,
+        0.9115603284902085,
+        6.887832167832167
+      ],
+      [
+        0.84,
+        0.8925799441167339,
+        0.91502227880331,
+        6.344055944055944
+      ],
+      [
+        0.85,
+        0.889164855634896,
+        0.9185375240538807,
+        5.890909090909091
+      ],
+      [
+        0.86,
+        0.8851288419745421,
+        0.920271142672692,
+        5.7096503496503495
+      ],
+      [
+        0.87,
+        0.8820242160819621,
+        0.9239024390243903,
+        5.437762237762238
+      ],
+      [
+        0.88,
+        0.8764358894753183,
+        0.9255737704918032,
+        5.437762237762238
+      ],
+      [
+        0.89,
+        0.8736417261719963,
+        0.9277942631058358,
+        5.347132867132867
+      ],
+      [
+        0.9,
+        0.8699161751009004,
+        0.9305878445699103,
+        5.2565034965034965
+      ],
+      [
+        0.91,
+        0.8643278484942565,
+        0.9329758713136729,
+        5.165874125874126
+      ],
+      [
+        0.92,
+        0.8553244334057746,
+        0.9358016304347826,
+        5.165874125874126
+      ],
+      [
+        0.93,
+        0.8478733312635828,
+        0.9391334250343879,
+        4.712727272727273
+      ],
+      [
+        0.94,
+        0.8388699161751009,
+        0.9421199442119944,
+        4.440839160839161
+      ],
+      [
+        0.95,
+        0.8230363241229431,
+        0.9450980392156862,
+        4.078321678321678
+      ],
+      [
+        0.96,
+        0.8084445824278175,
+        0.9479432107753913,
+        3.897062937062937
+      ],
+      [
+        0.97,
+        0.7916796026078857,
+        0.9511376352107422,
+        3.534545454545454
+      ],
+      [
+        0.98,
+        0.7475939149332506,
+        0.9563145353455124,
+        2.90013986013986
+      ],
+      [
+        0.99,
+        0.6538342129773362,
+        0.9572727272727273,
+        2.446993006993007
+      ]
+    ],
+    "gbm": [
+      [
+        0.001,
+        0.9850977957156163,
+        0.4940059162385178,
+        16.766433566433566
+      ],
+      [
+        0.002,
+        0.9838559453585843,
+        0.5625776673175927,
+        15.044475524475525
+      ],
+      [
+        0.003,
+        0.9832350201800683,
+        0.5976599358369503,
+        14.41006993006993
+      ],
+      [
+        0.004,
+        0.9829245575908103,
+        0.6207843137254901,
+        14.138181818181817
+      ],
+      [
+        0.005,
+        0.9826140950015523,
+        0.6327469012395042,
+        14.41006993006993
+      ],
+      [
+        0.006,
+        0.9823036324122943,
+        0.643481797844214,
+        14.138181818181817
+      ],
+      [
+        0.007,
+        0.9819931698230363,
+        0.6540529363110008,
+        14.228811188811187
+      ],
+      [
+        0.008,
+        0.9813722446445203,
+        0.6600542910837336,
+        14.681958041958042
+      ],
+      [
+        0.009,
+        0.9813722446445203,
+        0.6682875264270614,
+        14.772587412587413
+      ],
+      [
+        0.01,
+        0.9810617820552623,
+        0.674061433447099,
+        14.681958041958042
+      ],
+      [
+        0.02,
+        0.9795094691089724,
+        0.70994599459946,
+        14.047552447552446
+      ],
+      [
+        0.03,
+        0.9788885439304564,
+        0.7308762169680111,
+        14.228811188811187
+      ],
+      [
+        0.04,
+        0.9785780813411984,
+        0.7467424780857617,
+        14.31944055944056
+      ],
+      [
+        0.05,
+        0.9782676187519403,
+        0.7629539951573849,
+        13.956923076923076
+      ],
+      [
+        0.06,
+        0.9782676187519403,
+        0.7795645719940624,
+        12.959999999999999
+      ],
+      [
+        0.07,
+        0.9779571561626824,
+        0.7894736842105263,
+        12.869370629370628
+      ],
+      [
+        0.08,
+        0.9773362309841664,
+        0.8020382165605096,
+        14.047552447552446
+      ],
+      [
+        0.09,
+        0.9773362309841664,
+        0.8092544987146529,
+        13.775664335664334
+      ],
+      [
+        0.1,
+        0.9760943806271344,
+        0.8145077720207254,
+        13.322517482517481
+      ],
+      [
+        0.11,
+        0.9760943806271344,
+        0.821745948771563,
+        13.23188811188811
+      ],
+      [
+        0.12,
+        0.9760943806271344,
+        0.8280221227284699,
+        12.959999999999999
+      ],
+      [
+        0.13,
+        0.9760943806271344,
+        0.8337311058074781,
+        12.869370629370628
+      ],
+      [
+        0.14,
+        0.9757839180378765,
+        0.8388043768348011,
+        13.05062937062937
+      ],
+      [
+        0.15,
+        0.9751629928593605,
+        0.8429951690821256,
+        12.688111888111887
+      ],
+      [
+        0.16,
+        0.9748525302701024,
+        0.8468176914778857,
+        12.778741258741258
+      ],
+      [
+        0.17,
+        0.9748525302701024,
+        0.851409978308026,
+        12.506853146853146
+      ],
+      [
+        0.18,
+        0.9748525302701024,
+        0.854421768707483,
+        12.506853146853146
+      ],
+      [
+        0.19,
+        0.9748525302701024,
+        0.8576891559683146,
+        12.234965034965034
+      ],
+      [
+        0.2,
+        0.9748525302701024,
+        0.8619269832555586,
+        12.144335664335664
+      ],
+      [
+        0.21,
+        0.9748525302701024,
+        0.8645374449339207,
+        11.963076923076922
+      ],
+      [
+        0.22,
+        0.9745420676808445,
+        0.8678462814487145,
+        12.053706293706293
+      ],
+      [
+        0.23,
+        0.9745420676808445,
+        0.8697700193959546,
+        12.144335664335664
+      ],
+      [
+        0.24,
+        0.9745420676808445,
+        0.8731571627260083,
+        11.872447552447552
+      ],
+      [
+        0.25,
+        0.9745420676808445,
+        0.8760814959531119,
+        11.781818181818181
+      ],
+      [
+        0.26,
+        0.9745420676808445,
+        0.8780419580419581,
+        11.50993006993007
+      ],
+      [
+        0.27,
+        0.9745420676808445,
+        0.8805049088359046,
+        11.328671328671328
+      ],
+      [
+        0.28,
+        0.9745420676808445,
+        0.8822372119168072,
+        11.328671328671328
+      ],
+      [
+        0.29,
+        0.9742316050915865,
+        0.8841927303465765,
+        11.419300699300699
+      ],
+      [
+        0.3,
+        0.9742316050915865,
+        0.8866911556936988,
+        11.50993006993007
+      ],
+      [
+        0.31,
+        0.9739211425023284,
+        0.8881653454133636,
+        11.50993006993007
+      ],
+      [
+        0.32,
+        0.9736106799130705,
+        0.8893930799773114,
+        11.419300699300699
+      ],
+      [
+        0.33,
+        0.9733002173238124,
+        0.890625,
+        11.238041958041958
+      ],
+      [
+        0.34,
+        0.9733002173238124,
+        0.892399658411614,
+        10.966153846153846
+      ],
+      [
+        0.35,
+        0.9729897547345545,
+        0.8931319464234825,
+        10.784895104895105
+      ],
+      [
+        0.36,
+        0.9726792921452965,
+        0.894376248929489,
+        10.422377622377622
+      ],
+      [
+        0.37,
+        0.9726792921452965,
+        0.8969367306040653,
+        10.241118881118881
+      ],
+      [
+        0.38,
+        0.9723688295560385,
+        0.8981932893604818,
+        10.05986013986014
+      ],
+      [
+        0.39,
+        0.9720583669667805,
+        0.9004889272361231,
+        9.787972027972028
+      ],
+      [
+        0.4,
+        0.9720583669667805,
+        0.9012665515256189,
+        9.787972027972028
+      ],
+      [
+        0.41,
+        0.9720583669667805,
+        0.9023054755043227,
+        9.697342657342658
+      ],
+      [
+        0.42,
+        0.9717479043775225,
+        0.9043629008956949,
+        9.606713286713287
+      ],
+      [
+        0.43,
+        0.9714374417882645,
+        0.9056439942112879,
+        9.516083916083916
+      ],
+      [
+        0.44,
+        0.9711269791990065,
+        0.9061413673232909,
+        9.516083916083916
+      ],
+      [
+        0.45,
+        0.9711269791990065,
+        0.908246225319396,
+        9.334825174825175
+      ],
+      [
+        0.46,
+        0.9705060540204905,
+        0.9087209302325582,
+        9.244195804195805
+      ],
+      [
+        0.47,
+        0.9701955914312326,
+        0.9100174723354688,
+        9.153566433566434
+      ],
+      [
+        0.48,
+        0.9695746662527166,
+        0.9115586690017513,
+        8.791048951048952
+      ],
+      [
+        0.49,
+        0.9695746662527166,
+        0.912890967553347,
+        8.700419580419581
+      ],
+      [
+        0.5,
+        0.9695746662527166,
+        0.9136922176711527,
+        8.519160839160838
+      ],
+      [
+        0.51,
+        0.9689537410742005,
+        0.913909224011713,
+        8.428531468531467
+      ],
+      [
+        0.52,
+        0.9683328158956845,
+        0.9151995305164319,
+        8.428531468531467
+      ],
+      [
+        0.53,
+        0.9683328158956845,
+        0.9173529411764706,
+        8.337902097902097
+      ],
+      [
+        0.54,
+        0.9680223533064266,
+        0.9184094256259204,
+        8.156643356643356
+      ],
+      [
+        0.55,
+        0.9680223533064266,
+        0.9200354086751255,
+        8.156643356643356
+      ],
+      [
+        0.56,
+        0.9677118907171686,
+        0.9216439976345357,
+        8.066013986013985
+      ],
+      [
+        0.57,
+        0.9677118907171686,
+        0.923281990521327,
+        7.884755244755245
+      ],
+      [
+        0.58,
+        0.9670909655386526,
+        0.9248812351543944,
+        7.7034965034965035
+      ],
+      [
+        0.59,
+        0.9670909655386526,
+        0.9265318262938727,
+        7.431608391608392
+      ],
+      [
+        0.6,
+        0.9670909655386526,
+        0.9270833333333334,
+        7.431608391608392
+      ],
+      [
+        0.61,
+        0.9670909655386526,
+        0.9281883194278904,
+        7.340979020979021
+      ],
+      [
+        0.62,
+        0.9667805029493945,
+        0.9287205487623024,
+        7.15972027972028
+      ],
+      [
+        0.63,
+        0.9667805029493945,
+        0.9289976133651552,
+        7.069090909090908
+      ],
+      [
+        0.64,
+        0.9664700403601366,
+        0.9303646144650328,
+        6.978461538461538
+      ],
+      [
+        0.65,
+        0.9661595777708786,
+        0.930622009569378,
+        6.887832167832167
+      ],
+      [
+        0.66,
+        0.9661595777708786,
+        0.9309003888722704,
+        6.887832167832167
+      ],
+      [
+        0.67,
+        0.9661595777708786,
+        0.9325741684147438,
+        6.706573426573426
+      ],
+      [
+        0.68,
+        0.9658491151816206,
+        0.9333933393339334,
+        6.615944055944055
+      ],
+      [
+        0.69,
+        0.9655386525923626,
+        0.9350571256764882,
+        6.344055944055944
+      ],
+      [
+        0.7,
+        0.9652281900031047,
+        0.9358819987959061,
+        6.253426573426573
+      ],
+      [
+        0.71,
+        0.9652281900031047,
+        0.9370102471368295,
+        6.1627972027972024
+      ],
+      [
+        0.72,
+        0.9649177274138466,
+        0.9384057971014492,
+        5.981538461538461
+      ],
+      [
+        0.73,
+        0.9633654144675566,
+        0.9385964912280702,
+        5.981538461538461
+      ],
+      [
+        0.74,
+        0.9627444892890407,
+        0.9396969696969697,
+        5.7096503496503495
+      ],
+      [
+        0.75,
+        0.9618131015212666,
+        0.9410692588092345,
+        5.619020979020979
+      ],
+      [
+        0.76,
+        0.9611921763427507,
+        0.9418923030118649,
+        5.619020979020979
+      ],
+      [
+        0.77,
+        0.9608817137534927,
+        0.942448233861145,
+        5.619020979020979
+      ],
+      [
+        0.78,
+        0.9608817137534927,
+        0.9430225472273004,
+        5.619020979020979
+      ],
+      [
+        0.79,
+        0.9602607885749768,
+        0.9435631482611349,
+        5.619020979020979
+      ],
+      [
+        0.8,
+        0.9596398633964607,
+        0.9446821515892421,
+        5.619020979020979
+      ],
+      [
+        0.81,
+        0.9593294008072027,
+        0.945532435740514,
+        5.528391608391608
+      ],
+      [
+        0.82,
+        0.9583980130394287,
+        0.9466421343146274,
+        5.528391608391608
+      ],
+      [
+        0.83,
+        0.9574666252716547,
+        0.9474654377880184,
+        5.347132867132867
+      ],
+      [
+        0.84,
+        0.9571561626823968,
+        0.9489073561095722,
+        5.165874125874126
+      ],
+      [
+        0.85,
+        0.9568457000931387,
+        0.949768875192604,
+        4.984615384615385
+      ],
+      [
+        0.86,
+        0.9559143123253648,
+        0.9506020376659463,
+        4.984615384615385
+      ],
+      [
+        0.87,
+        0.9552933871468487,
+        0.9532218091697645,
+        4.712727272727273
+      ],
+      [
+        0.88,
+        0.9546724619683328,
+        0.9546724619683328,
+        4.622097902097902
+      ],
+      [
+        0.89,
+        0.9524992238435268,
+        0.9557632398753894,
+        4.712727272727273
+      ],
+      [
+        0.9,
+        0.9518782986650108,
+        0.9572275991258196,
+        4.622097902097902
+      ],
+      [
+        0.91,
+        0.9500155231294629,
+        0.9586466165413534,
+        4.622097902097902
+      ],
+      [
+        0.92,
+        0.947842285004657,
+        0.960062893081761,
+        4.440839160839161
+      ],
+      [
+        0.93,
+        0.944427196522819,
+        0.9623536855425499,
+        3.9876923076923076
+      ],
+      [
+        0.94,
+        0.9422539583980131,
+        0.9650238473767886,
+        3.8064335664335665
+      ],
+      [
+        0.95,
+        0.9397702576839491,
+        0.9658583280153159,
+        3.715804195804196
+      ],
+      [
+        0.96,
+        0.9354237814343371,
+        0.9681876606683805,
+        3.353286713286713
+      ],
+      [
+        0.97,
+        0.9292145296491773,
+        0.9695497246517655,
+        3.0813986013986012
+      ],
+      [
+        0.98,
+        0.9202111145606955,
+        0.973718791064389,
+        2.718881118881119
+      ],
+      [
+        0.99,
+        0.9025147469729897,
+        0.9784584315045439,
+        1.9032167832167832
+      ]
+    ]
+  },
+  "confusion_gbm": {
+    "rows": [
+      "N",
+      "S",
+      "V",
+      "false detection",
+      "missed by detector (true class)"
+    ],
+    "cols": [
+      "pred N",
+      "pred S",
+      "pred V"
+    ],
+    "matrix": [
+      [
+        39736,
+        4241,
+        167
+      ],
+      [
+        101,
+        1677,
+        48
+      ],
+      [
+        53,
+        12,
+        3115
+      ],
+      [
+        19,
+        5,
+        38
+      ],
+      [
+        115,
+        11,
+        41
+      ]
+    ]
+  }
+}
